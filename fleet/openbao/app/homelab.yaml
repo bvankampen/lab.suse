@@ -26,11 +26,13 @@ server:
     enabled: true
     hosts:
       - host: openbao.lan.ping6.nl
+      - host: vault.lan.ping6.nl
     ingressClassName: traefik
     tls:
       - secretName: openbao-tls
         hosts:
           - openbao.lan.ping6.nl
+          - vault.lan.ping6.nl
   dataStorage:
     enabled: true
     size: 10Gi
