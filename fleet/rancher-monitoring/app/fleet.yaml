@@ -3,8 +3,7 @@ dependsOn:
   - name: lab-suse-fleet-rancher-monitoring-crd
 
 helm:
-  repo: https://charts.rancher.io
-  chart: rancher-monitoring
+  repo: oci://registry.suse.com/rancher/catalog/rancher-monitoring
   releaseName: rancher-monitoring
   version: 109.0.3+up80.9.1-rancher.14
   valuesFiles:

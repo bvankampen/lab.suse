@@ -3,8 +3,7 @@ dependsOn:
   - name: lab-suse-fleet-longhorn-crd
 
 helm:
-  repo: https://charts.rancher.io
-  chart: longhorn
+  repo: oci://registry.suse.com/rancher/catalog/longhorn
   releaseName: longhorn
   version: 110.1.0+up1.12.1
   valuesFiles:

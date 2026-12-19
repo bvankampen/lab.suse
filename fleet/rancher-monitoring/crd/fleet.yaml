@@ -1,8 +1,7 @@
 defaultNamespace: cattle-monitoring-system
 
 helm:
-  repo: https://charts.rancher.io
-  chart: rancher-monitoring-crd
+  repo: oci://registry.suse.com/rancher/catalog/rancher-monitoring-crd
   releaseName: rancher-monitoring-crd
   version: 109.0.3+up80.9.1-rancher.14
 

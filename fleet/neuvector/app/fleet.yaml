@@ -1,8 +1,7 @@
 defaultNamespace: cattle-neuvector-system
 
 helm:
-  repo: https://charts.rancher.io
-  chart: neuvector
+  repo: oci://registry.suse.com/rancher/catalog/neuvector
   releaseName: neuvector
   version: 110.0.0+up2.11.0
   valuesFiles:
@@ -16,7 +15,8 @@ diff:
       namespace: cattle-neuvector-system
       operations:
         - op: remove
-      path: /data
+          path: /data
+        - op: ignore
     - apiVersion: apps/v1
       kind: Deployment
       name: neuvector-scanner-pod
