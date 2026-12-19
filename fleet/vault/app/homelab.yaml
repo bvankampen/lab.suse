@@ -19,7 +19,7 @@ server:
   service:
     publishNotReadyAddresses: false
   ingress:
-    enabled: true
+    enabled: false
     hosts:
       - host: vault.lan.ping6.nl
     ingressClassName: traefik
