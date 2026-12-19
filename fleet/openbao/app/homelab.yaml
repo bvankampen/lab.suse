@@ -1,0 +1,39 @@
+server:
+  affinity: null
+  standalone:
+    enabled: false
+  ha:
+    enabled: true
+    replicas: 1
+    raft:
+      enabled: true
+      setNodeId: true
+      config: |
+        ui = true
+
+        listener "tcp" {
+          tls_disable = 1
+          address = "[::]:8200"
+          cluster_address = "[::]:8201"
+        }
+
+        storage "raft" {
+          path = "/openbao/data"
+        }
+
+        service_registration "kubernetes" {}
+  ingress:
+    enabled: true
+    hosts:
+      - host: openbao.lan.ping6.nl
+    ingressClassName: traefik
+    tls:
+      - secretName: openbao-tls
+        hosts:
+          - openbao.lan.ping6.nl
+  dataStorage:
+    enabled: true
+    size: 10Gi
+    storageClass: local-path-nvme
+injector:
+  enabled: false

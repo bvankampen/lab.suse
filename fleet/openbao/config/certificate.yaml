@@ -1,0 +1,12 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: openbao-tls
+spec:
+  secretName: openbao-tls
+  issuerRef:
+    name: local-issuer
+    kind: ClusterIssuer
+  dnsNames:
+    - openbao.lan.ping6.nl
+    - vault.lan.ping6.nl

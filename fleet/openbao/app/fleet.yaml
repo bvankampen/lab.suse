@@ -1,0 +1,20 @@
+defaultNamespace: openbao
+
+helm:
+  chart: oci://registry.lab.suse/dp.apps.rancher.io/charts/openbao
+  releaseName: openbao
+  version: 0.30.8
+
+targetCustomizations:
+  - name: homelab
+    clusterSelector:
+      matchLabels:
+        management.cattle.io/cluster-display-name: homelab
+    helm:
+      valuesFiles:
+        - homelab.yaml
+
+overrideTargets:
+  - clusterSelector:
+      matchLabels:
+        fleet-app-openbao: true

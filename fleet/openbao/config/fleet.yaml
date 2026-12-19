@@ -1,0 +1,6 @@
+defaultNamespace: openbao
+
+overrideTargets:
+  - clusterSelector:
+      matchLabels:
+        fleet-app-openbao: true
