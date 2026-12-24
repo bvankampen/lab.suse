@@ -3,7 +3,7 @@ defaultNamespace: openbao
 helm:
   chart: oci://registry.lab.suse/dp.apps.rancher.io/charts/openbao
   releaseName: openbao
-  version: 0.30.8
+  version: 0.30.9
 
 targetCustomizations:
   - name: homelab

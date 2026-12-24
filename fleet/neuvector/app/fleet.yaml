@@ -3,7 +3,7 @@ defaultNamespace: cattle-neuvector-system
 helm:
   repo: oci://registry.suse.com/rancher/catalog/neuvector
   releaseName: neuvector
-  version: 110.0.0+up2.11.0
+  version: 111.0.0+up2.12.0
   valuesFiles:
     - values.yaml
   takeOwnership: true
