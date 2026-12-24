@@ -1,5 +1,6 @@
 provider:
   name: rfc2136
+policy: upsert-only
 registry: txt
 txtPrefix: external-dns-
 txtOwnerId: k8s
