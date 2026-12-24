@@ -1,0 +1,15 @@
+# Workaround for https://github.com/k3s-io/helm-controller/issues/367
+# Remove once the targeted clusters run a fixed klipper-helm.
+defaultNamespace: kube-system
+
+helm:
+  takeOwnership: true
+
+overrideTargets:
+  - clusterSelector:
+      matchExpressions:
+        - key: management.cattle.io/cluster-display-name
+          operator: In
+          values:
+            - local
+            - demolab

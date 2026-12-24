@@ -1,0 +1,8 @@
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: rke2-runtimeclasses
+  namespace: kube-system
+spec:
+  forceConflicts: false
+  failurePolicy: retry
