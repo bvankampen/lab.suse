@@ -3,7 +3,6 @@ provider:
 policy: upsert-only
 registry: txt
 txtPrefix: external-dns-
-txtOwnerId: k8s
 domainFilters:
   - lab.suse
   - lan.ping6.nl
@@ -29,3 +28,7 @@ env:
       secretKeyRef:
         name: rfc2136-keys
         key: rfc2136-tsig-keyname
+  # Stage 1 of moving from the shared owner "k8s" to one owner per cluster.
+  # Never combine with policy sync: it claims every "k8s" record.
+  - name: EXTERNAL_DNS_MIGRATE_FROM_TXT_OWNER
+    value: k8s

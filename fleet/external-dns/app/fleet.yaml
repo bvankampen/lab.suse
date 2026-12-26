@@ -6,6 +6,9 @@ helm:
   version: 1.24.0
   valuesFiles:
     - values.yaml
+  values:
+    # One owner per cluster, so that a cluster only touches its own records.
+    txtOwnerId: '${ get .ClusterLabels "management.cattle.io/cluster-display-name" }'
 
 overrideTargets:
   - clusterSelector:
