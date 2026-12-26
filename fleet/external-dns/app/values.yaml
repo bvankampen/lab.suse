@@ -1,6 +1,9 @@
 provider:
   name: rfc2136
-policy: upsert-only
+# sync also removes records whose ingress or service is gone. This is only safe
+# while every cluster has its own txtOwnerId (see fleet.yaml). Never add
+# --migrate-from-txt-owner here: it would claim, and delete, other records.
+policy: sync
 registry: txt
 txtPrefix: external-dns-
 domainFilters:
@@ -28,7 +31,3 @@ env:
       secretKeyRef:
         name: rfc2136-keys
         key: rfc2136-tsig-keyname
-  # Stage 1 of moving from the shared owner "k8s" to one owner per cluster.
-  # Never combine with policy sync: it claims every "k8s" record.
-  - name: EXTERNAL_DNS_MIGRATE_FROM_TXT_OWNER
-    value: k8s
